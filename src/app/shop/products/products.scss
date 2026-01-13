@@ -1,0 +1,42 @@
+.cross-sell-section {
+  .product-card {
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      img {
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    .product-name {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+
+    .product-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.8rem;
+      height: 2.4rem; // Fixed height
+    }
+
+    .price {
+      font-size: 1.25rem !important;
+      color: #007bff !important;
+    }
+
+    .btn {
+      font-size: 0.85rem;
+    }
+  }
+}

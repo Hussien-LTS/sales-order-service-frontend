@@ -1,0 +1,133 @@
+.cross-sell-section {
+  .product-card {
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      img {
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    .product-name {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+
+    .product-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.8rem;
+      height: 2.4rem; // Fixed height
+    }
+
+    .price {
+      font-size: 1.25rem !important;
+      color: #007bff !important;
+    }
+
+    .btn {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+
+//carousel
+.hero-carousel-section {
+  height: 70vh;
+  min-height: 500px;
+  position: relative;
+
+  #heroCarousel {
+    &.carousel {
+      .carousel-item:first-child {
+        animation: fadeIn 0.5s ease-in;
+      }
+    }
+  }
+
+  .carousel-inner,
+  .carousel-item,
+  .carousel-slide {
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  .hero-image-container {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image-placeholder {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important; // Full width = no radius
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    // Override all previous fixed sizes
+    max-width: 100% !important;
+    max-height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+  }
+
+  .min-vh-75 {
+    min-height: 75vh !important;
+  }
+
+  // Background gradient per slide
+  .carousel-item:nth-child(1) .image-placeholder {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+  }
+
+  .carousel-item:nth-child(2) .image-placeholder {
+    background: linear-gradient(135deg, #48dbfb, #0abde3);
+  }
+
+  .carousel-item:nth-child(3) .image-placeholder {
+    background: linear-gradient(135deg, #ff9ff3, #f368e0);
+  }
+
+  .carousel-item:nth-child(4) .image-placeholder {
+    background: linear-gradient(135deg, #54a0ff, #2e86de);
+  }
+
+  // Controls & Indicators stay same
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 5%;
+    opacity: 0.8;
+  }
+
+  .carousel-indicators [data-bs-target] {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+
+    &.active {
+      background: #ffffff;
+    }
+  }
+}

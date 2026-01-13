@@ -1,0 +1,189 @@
+.navbar {
+  padding: 0.75rem 0;
+  z-index: 1060 !important; // Above everything
+
+  .navbar-brand {
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+  }
+
+  .nav-link {
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #007bff !important;
+      transform: translateY(-1px);
+    }
+
+    &.active {
+      color: #007bff !important;
+      font-weight: 500;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 0.25rem;
+    }
+  }
+
+  // Search input styling
+  .input-group {
+    max-width: 300px;
+
+    .form-control {
+      border-radius: 25px 0 0 25px;
+      border: 1px solid #dee2e6;
+
+      &:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        border-radius: 25px 0 0 25px;
+      }
+    }
+
+    .btn {
+      border-radius: 0 25px 25px 0;
+      border-left: none;
+    }
+  }
+
+  // Cart badge positioning
+  .nav-link {
+    .badge {
+      font-size: 0.65em;
+    }
+  }
+
+  // Dropdown styling
+  .dropdown-menu {
+    border-radius: 12px;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border: none;
+
+    .dropdown-item {
+      padding: 0.75rem 1.25rem;
+
+      &:hover {
+        background-color: rgba(0, 123, 255, 0.1);
+        color: #007bff;
+      }
+    }
+  }
+
+  // Mobile responsiveness
+  @media (max-width: 991.98px) {
+    padding: 1rem 0;
+
+    .navbar-collapse {
+      z-index: 1070 !important;
+      background: white;
+      border-radius: 8px;
+      margin-top: 1rem;
+      padding: 1rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .navbar-brand .logo {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+// Custom mobile search
+#mobileSearch {
+  .form-control {
+    border-radius: 25px;
+  }
+}
+
+.search-form {
+  min-width: 280px;
+  max-width: 400px;
+
+  .search-input {
+    padding: 0.75rem 3rem 0.75rem 1.25rem !important;
+    border: 2px solid #e9ecef !important;
+    border-radius: 50px !important;
+    font-size: 0.95rem;
+    background: #fff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 48px;
+
+    &::placeholder {
+      color: #adb5bd;
+      font-weight: 400;
+    }
+
+    &:focus {
+      border-color: #007bff !important;
+      box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15) !important;
+      background: #fafbff;
+      transform: translateY(-2px);
+      outline: none;
+    }
+  }
+
+  // Search button inside input
+  .btn-search {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    // box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+
+    &:hover {
+      background: linear-gradient(135deg, #0056b3, #004494);
+      transform: translateY(-50%) scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+    }
+
+    &:active {
+      transform: translateY(-48%);
+    }
+
+    i {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Responsive search
+@media (max-width: 991.98px) {
+  .search-form {
+    min-width: 100%;
+    margin: 1rem 0 !important;
+
+    .search-input {
+      border-radius: 12px !important;
+      padding-right: 2.5rem !important;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .search-form {
+    .search-input {
+      height: 44px;
+      font-size: 0.9rem;
+    }
+
+    .btn-search {
+      width: 40px;
+      height: 40px;
+      right: 2px;
+    }
+  }
+}

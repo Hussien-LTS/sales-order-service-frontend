@@ -1,0 +1,102 @@
+<!-- Hero Section - 1 Slide with 4 Products -->
+<section class="hero-carousel-section">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000"
+    data-bs-pause="hover">
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+    </div>
+
+    <!-- 4 Full Width Slides -->
+    <div class="carousel-inner">
+      <div class="carousel-item" *ngFor="let product of (products$ | async) | slice:3:7; let i = index"
+        [class.active]="i === 0">
+        <div class="carousel-slide d-flex align-items-center justify-content-center min-vh-75">
+          <!-- FULL WIDTH Image -->
+          <div class="hero-image-container w-100 h-100">
+            <div class="image-placeholder w-100 h-100">
+              <img class="w-100 h-100 object-fit-cover rounded-top-3" [alt]="product.name"
+                [src]="product.imageUrl || '/assets/no-image.png'" *ngIf="product.imageUrl">
+
+              <!-- Fallback icon overlay -->
+              <div *ngIf="!product.imageUrl"
+                class="w-100 h-100 d-flex align-items-center justify-content-center bg-blue-light">
+                <i class="fas fa-laptop display-4 text-muted opacity-50"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
+
+
+
+<!-- Cross-sell Products Section -->
+<section class="cross-sell-section py-5 bg-light mt-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title fw-bold text-dark mb-2">Cross-sell Products</h2>
+      <p class="text-muted">Discover our top recommended products</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 col-sm-12" *ngFor="let product of (products$ | async)?.slice(0,4)">
+        <div class="product-card h-100 shadow-sm bg-white rounded-3">
+          <!-- Image -->
+          <div class="product-image position-relative overflow-hidden bg-light rounded-top-3">
+            <!-- Remove inner div padding -->
+            <img class="w-100 h-100 object-fit-cover rounded-top-3" [alt]="product.name"
+              [src]="product.imageUrl || '/assets/no-image.png'" *ngIf="product.imageUrl">
+
+            <!-- Fallback icon overlay -->
+            <div *ngIf="!product.imageUrl"
+              class="w-100 h-100 d-flex align-items-center justify-content-center bg-light">
+              <i class="fas fa-laptop display-4 text-muted opacity-50"></i>
+            </div>
+
+            <span class="stock-badge position-absolute top-2 start-2 badge bg-success">
+              {{product.stockQty}} in stock
+            </span>
+          </div>
+
+          <!-- FIXED CONTENT - NO FLEX BREAKING -->
+          <div class="p-3">
+            <!-- Name -->
+            <h6 class="product-name fw-bold text-dark mb-1 lh-sm">
+              {{product.name}}
+            </h6>
+
+            <!-- Description -->
+            <p class="product-desc text-muted small mb-2 lh-sm">
+              {{product.description}}
+            </p>
+
+            <!-- Meta & Price - SAME LINE -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="stock-badge text-success fw-semibold small">{{product.stockQty}} left</span>
+            </div>
+
+            <!-- Price & Button - FIXED VISIBLE -->
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price fw-bold text-primary h5 mb-0">${{product.price}}</span>
+              <button class="btn btn-primary btn-sm px-3">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

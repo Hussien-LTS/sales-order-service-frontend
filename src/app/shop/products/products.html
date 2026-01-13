@@ -1,0 +1,55 @@
+<section>
+  <section class="cross-sell-section py-5 bg-light mt-5">
+    <!-- <div class="d-flex justify-content-between align-items-center mb-5">
+      <h2 class="mb-0 fw-bold">All Products ({{ products.length }})</h2>
+    </div> -->
+
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 col-sm-12" *ngFor="let product of (products$ | async)">
+        <div class="product-card h-100 shadow-sm bg-white rounded-3">
+          <!-- Image -->
+          <div class="product-image position-relative overflow-hidden bg-light rounded-top-3">
+            <!-- Remove inner div padding -->
+            <img class="w-100 h-100 object-fit-cover rounded-top-3" [alt]="product.name"
+              [src]="product.imageUrl || '/assets/no-image.png'" *ngIf="product.imageUrl">
+
+            <!-- Fallback icon overlay -->
+            <div *ngIf="!product.imageUrl"
+              class="w-100 h-100 d-flex align-items-center justify-content-center bg-light">
+              <i class="fas fa-laptop display-4 text-muted opacity-50"></i>
+            </div>
+
+            <span class="stock-badge position-absolute top-2 start-2 badge bg-success">
+              {{product.stockQty}} in stock
+            </span>
+          </div>
+
+          <!-- FIXED CONTENT - NO FLEX BREAKING -->
+          <div class="p-3">
+            <!-- Name -->
+            <h6 class="product-name fw-bold text-dark mb-1 lh-sm">
+              {{product.name}}
+            </h6>
+
+            <!-- Description -->
+            <p class="product-desc text-muted small mb-2 lh-sm">
+              {{product.description}}
+            </p>
+
+            <!-- Meta & Price - SAME LINE -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="stock-badge text-success fw-semibold small">{{product.stockQty}} left</span>
+            </div>
+
+            <!-- Price & Button - FIXED VISIBLE -->
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price fw-bold text-primary h5 mb-0">${{product.price}}</span>
+              <button class="btn btn-primary btn-sm px-3">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
